@@ -1,4 +1,5 @@
-﻿using PC_25.Models;
+﻿using HovSalad2.Models;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -6,299 +7,280 @@ using System.Data;
 using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
+using System.Net.NetworkInformation;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace PC_25.Forms
+namespace HovSalad2.Forms
 {
     public partial class Order : Form
     {
-        private readonly HovSalad dbc;
-        private readonly Form1 mainW;
-        private List<OrderItem> orders = new List<OrderItem>();
-        private List<ItemIngredient> ingredientsData;
-        bool hasSubmitted = false;
-        public Order(HovSalad c, Form1 m)
+        private readonly HovSaladContext dbc;
+        private readonly Main mainWindow;
+        private List<OrderItem> orderItems = new List<OrderItem>();
+        public Order(HovSaladContext ctx, Main mw)
         {
-            dbc = c;
-            mainW = m;
+            dbc = ctx;
+            mainWindow = mw;
             InitializeComponent();
-            Helper.generateTableColumns(orderItems, new[] { "No", "Type", "Quantity", "Price" }, new[] { "no", "itemType", "quantity", "Price" });
-            var rmBtn = new DataGridViewButtonColumn();
-            rmBtn.Text = "Remove";
-            rmBtn.UseColumnTextForButtonValue = true;
-            rmBtn.Name = "Remove";
-            orderItems.Columns.Add(rmBtn);
-            Helper.generateTableColumns(ingredients, new[] { "Category", "Name", "Quantity", "Price", "Subtotal" }, new[] { "Category", "Name", "quantity", "Price", "Subtotal" });
-            var rmBtn2 = new DataGridViewButtonColumn();
-            rmBtn2.Text = "Remove";
-            rmBtn2.UseColumnTextForButtonValue = true;
-            rmBtn2.Name = "Remove";
-            ingredients.Columns.Add(rmBtn2);
-            orderItems.Columns[2].ReadOnly = false;
-            orderItems.Columns[2].DefaultCellStyle.BackColor = Color.LightYellow;
-            ingredients.Columns[2].ReadOnly = false;
-            ingredients.Columns[2].DefaultCellStyle.BackColor = Color.LightYellow;
-        }
-
-        public void RefreshOrders()
-        {
-            orderItems.DataSource = new List<OrderItem>(orders);
-        }
-
-        public void RefreshIngredients()
-        {
-            if (GetSelected() == null)
+            Helper.SetupWindow(this);
+            Helper.GenerateTableColumns(orderItemsTable, ["No", "Type", "Quantity", "Price"], ["No", "ItemType", "Quantity", "PriceStr"]);
+            Helper.GenerateTableColumns(ingredientsTable, ["Category", "Name", "Quantity", "Price", "Sub Total"], ["CategoryName", "IngredientName", "Quantity", "Price", "Subtotal"]);
+            var rmCol1 = new DataGridViewButtonColumn
             {
-                ingredients.DataSource = null;
-                return;
-            }
-            ingredients.DataSource = new List<ItemIngredient>(ingredientsData);
+                Text = "Remove",
+                //Name = "Remove",
+                UseColumnTextForButtonValue = true
+            };
+            var rmCol2 = new DataGridViewButtonColumn
+            {
+                Text = "Remove",
+                //Name = "Remove",
+                UseColumnTextForButtonValue = true
+            };
+            orderItemsTable.Columns.Add(rmCol1);
+            ingredientsTable.Columns.Add(rmCol2);
+            orderItemsTable.Columns[2].DefaultCellStyle.BackColor = SystemColors.Info;
+            orderItemsTable.Columns[2].ReadOnly = false;
+            ingredientsTable.Columns[2].DefaultCellStyle.BackColor = SystemColors.Info;
+            ingredientsTable.Columns[2].ReadOnly = false;
+            orderCodeLb.Hide();
+        }
+
+        private decimal CalculateTotalPrice()
+        {
+            var total = orderItems.Sum(o => o.GetTotalPrice());
+            totalPriceLb.Text = $"{total:Rp#,##0;(Rp#,##0);Rp0}";
+            return total;
+        }
+
+        private void RefreshOrders()
+        {
+            orderItemsTable.DataSource = new List<OrderItem>(orderItems);
+            RefreshIngredients();
+        }
+
+        private OrderItem? GetSelected()
+        {
+            if (orderItemsTable.SelectedCells.Count == 0) return null;
+            return orderItemsTable.CurrentRow.DataBoundItem as OrderItem;
+        }
+
+        private void RefreshIngredients()
+        {
+            ingredientsTable.DataSource = GetSelected()?.ItemIngredients.ToList();
+        }
+
+        protected override void OnClosing(CancelEventArgs e)
+        {
+            if (submitBtn.Text != "Submit") return;
+            if (orderItems.Count == 0) return;
+            var res = MessageBox.Show("Are you sure want to leave? This order won't be saved", "Confirmation", MessageBoxButtons.YesNo);
+            e.Cancel = res == DialogResult.No;
+        }
+
+        protected override void OnClosed(EventArgs e)
+        {
+            mainWindow.Show();
         }
 
         private void onAddSalad(object sender, EventArgs e)
         {
             var item = new OrderItem
             {
-                itemType = "Salad",
-                quantity = 1,
+                ItemType = "Salad",
+                Quantity = 1,
             };
+            var ing = dbc.Ingredients.Include(i => i.Category).First(i => i.IngredientName == "Lettuce");
             item.ItemIngredients.Add(new ItemIngredient
             {
-                quantity = 1,
-                Ingredient = dbc.Ingredients.Include("Category").First(i => i.ingredientName == "Lettuce")
+                IngredientId = ing.IngredientId,
+                Ingredient = ing,
+                Quantity = 1
             });
-            orders.Add(item);
+            orderItems.Add(item);
             RefreshOrders();
-            onOrderItemCellClicked(null, null);
         }
 
         private void onAddProteinBowl(object sender, EventArgs e)
         {
             var item = new OrderItem
             {
-                itemType = "Protein Bowl",
-                quantity = 1,
+                ItemType = "Protein Bowl",
+                Quantity = 1,
             };
+            var ing = dbc.Ingredients.Include(i => i.Category).First(i => i.IngredientName == "Rice");
             item.ItemIngredients.Add(new ItemIngredient
             {
-                quantity = 1,
-                Ingredient = dbc.Ingredients.Include("Category").First(i => i.ingredientName == "Rice")
+                IngredientId = ing.IngredientId,
+                Ingredient = ing,
+                Quantity = 1
             });
-            orders.Add(item);
+            orderItems.Add(item);
             RefreshOrders();
-            onOrderItemCellClicked(null, null);
-        }
-
-        private OrderItem GetSelected()
-        {
-            if(orderItems.SelectedCells.Count == 0) return null;
-            return orderItems.SelectedCells[0].OwningRow.DataBoundItem as OrderItem;
         }
 
         private void onAddIngredients(object sender, EventArgs e)
         {
-            var selected = GetSelected();
-            if(selected == null) return;
-            var dialog = new AddIngredient(selected, dbc);
-            var res = dialog.ShowDialog();
-            dialog.ingChanged += (s, e2) =>
+            if (GetSelected() == null) return;
+            var window = new AddIngredient(dbc, GetSelected());
+            var res = window.ShowDialog();
+            if (res == DialogResult.OK)
             {
-                //RefreshOrders();
-            };
-            ingredientsData = selected.ItemIngredients.ToList();
-            RefreshIngredients();
-            //RefreshIngredients();
-            //RefreshOrders();
+                RefreshIngredients();
+                orderItemsTable.Refresh();
+            }
         }
 
         private void onSubmit(object sender, EventArgs e)
         {
-            if(custName.Text.Trim() == "")
+            if(submitBtn.Text != "Submit")
             {
-                MessageBox.Show("Customer name required");
+                Close();
                 return;
             }
-            if(orders.Count == 0)
+            if(customerName.Text.Trim() == "")
             {
-                MessageBox.Show("Order can't be empty");
+                MessageBox.Show("Customer name is required");
                 return;
             }
-            if (orders.Any(o => o.ItemIngredients.Count == 0))
+            if (orderItems.Count == 0)
             {
-                MessageBox.Show("Item Ingredients can't be empty");
+                MessageBox.Show("Order item can't be empty");
                 return;
             }
-            if(orders.Where(o => o.itemType == "Salad").Any(o => !SaladValid(o)))
+            if(orderItems.Where(o => o.ItemType == "Salad").Any(o => !IsSaladValid(o)))
             {
-                MessageBox.Show("A salad must contains at least one vegetables and dressing");
+                MessageBox.Show("There's a not valid Salad order");
                 return;
             }
-            if(orders.Where(o => o.itemType == "Protein Bowl").Any(o => !ProteinBowlValid(o)))
+            if (orderItems.Where(o => o.ItemType == "Protein Bowl").Any(o => !IsProteinBowlValid(o)))
             {
-                MessageBox.Show("A Protein Bowl must contains at least one protein and topping");
-                return;
-            }
-            if(orders.Any(o => o.quantity < 1))
-            {
-                MessageBox.Show("There's an order item quantity that is not valid");
-                return;
-            }
-            if(orders.Any(o => o.ItemIngredients.Any(ii => ii.quantity < 1)))
-            {
-                MessageBox.Show("There's an item ingredient quantity that is not valid");
+                MessageBox.Show("There's a not valid Protein Bowl order");
                 return;
             }
             var order = new CustomerOrder
             {
-                customerName = custName.Text,
-                OrderItems = orders,
-                totalPrice = GetTotal(),
-                customerOrderCode = GenerateCustomerOrderCode(),
-                orderDate = DateTime.Now,
+                CustomerName = customerName.Text,
+                OrderDate = DateTime.Now,
+                CustomerOrderCode = Helper.GenerateOrderCode(),
+                TotalPrice = CalculateTotalPrice()
             };
             dbc.CustomerOrders.Add(order);
             dbc.SaveChanges();
-            hasSubmitted = true;
-            var w = new ViewOrder(order, mainW);
-            w.Show();
-            Close();
+            orderCodeLb.Text = $"Order Code: {order.CustomerOrderCode}";
+            orderCodeLb.Show();
+            submitBtn.Text = "Back to Home";
+            addSaladBtn.Hide();
+            addProteinBowlBtn.Hide();
+            addIngredientBtn.Hide();
+            customerName.ReadOnly = true;
+            orderItemsTable.Columns.RemoveAt(4);
+            orderItemsTable.ReadOnly = true;
+            ingredientsTable.Columns.RemoveAt(5);
+            ingredientsTable.ReadOnly = true;
         }
 
-        private decimal GetTotal()
+        private bool IsSaladValid(OrderItem item)
         {
-            return orders.Sum(o => o.quantity * o.ItemIngredients.Sum(ii => ii.Subtotal));
+            return item.ItemIngredients.Any(ii => ii.CategoryName == "Vegetable") && item.ItemIngredients.Any(ii => ii.CategoryName == "Dressing");
         }
 
-        private string GenerateCustomerOrderCode()
+        private bool IsProteinBowlValid(OrderItem item)
         {
-            var rand = new Random();
-            var str = "ABCDEFGHIJKLMNOPQRSTUVWXYZ01234567890";
-            var str2 = "";
-            for(var i = 0; i < 6; i++)
-            {
-                str2 += str[rand.Next(str.Length)];
-            }
-            return DateTime.Now.ToString("yyMMdd-HHmmss-") + str2;
+            return item.ItemIngredients.Any(ii => ii.CategoryName == "Protein") && item.ItemIngredients.Any(ii => ii.CategoryName == "Topping");
         }
-
-        private bool SaladValid(OrderItem item)
-        {
-            return item.ItemIngredients.Any(ii => ii.Ingredient.Category.categoryName == "Vegetable") && item.ItemIngredients.Any(ii => ii.Ingredient.Category.categoryName == "Dressing");
-        }
-
-        private bool ProteinBowlValid(OrderItem item)
-        {
-            return item.ItemIngredients.Any(ii => ii.Ingredient.Category.categoryName == "Protein") && item.ItemIngredients.Any(ii => ii.Ingredient.Category.categoryName == "Topping");
-        }
-
-        protected override void OnClosing(CancelEventArgs e)
-        {
-            if (hasSubmitted) return;
-            if(orders.Count > 0)
-            {
-                var res = MessageBox.Show("Are you sure? All data you have changed will be lost", "Confirmation", MessageBoxButtons.OKCancel);
-                if (res == DialogResult.Cancel) {
-                    e.Cancel = true;
-                    return;
-                }
-            }
-            mainW.Show();
-        }
-
-        private void onOrderItemCellClicked(object sender, DataGridViewCellEventArgs e)
-        {
-            if(e == null) return;
-            updateTotal();
-            Debug.WriteLine(orderItems.Columns[e.ColumnIndex].Index);
-            if (orderItems.Columns[e.ColumnIndex].Index == 4 && GetSelected() != null)
-            {
-                orders.RemoveAt(e.RowIndex);
-                RefreshOrders();
-                RefreshIngredients();
-                return;
-            }
-            ingredientsData = GetSelected().ItemIngredients.ToList();
-            RefreshIngredients();
-        }
-
-        private ItemIngredient GetSelectedIng()
-        {
-            if(ingredients.SelectedCells.Count == 0) return null;
-            return ingredients.SelectedCells[0].OwningRow.DataBoundItem as ItemIngredient;
-        }
-
-        private void onIngredientClicked(object sender, DataGridViewCellEventArgs e)
-        {
-            updateTotal();
-            Debug.WriteLine(GetSelectedIng());
-            if (ingredients.Columns[e.ColumnIndex].Index == 5 && GetSelectedIng() != null)
-            {
-                GetSelected().ItemIngredients.Remove(GetSelectedIng());
-                ingredientsData = GetSelected().ItemIngredients.ToList();
-                RefreshIngredients();
-                RefreshOrders();
-                return;
-            }
-        }
-
-        private void updateTotal()
-        {
-            total.Text = $"{GetTotal():Rp#,##0;(Rp#,##0);Rp0}";
-        }
-
         private void onOrderItemsDSChanged(object sender, EventArgs e)
         {
-            updateTotal();
+            CalculateTotalPrice();
         }
 
         private void onIngredientsDSChanged(object sender, EventArgs e)
         {
-            updateTotal();
+            CalculateTotalPrice();
         }
 
-        private void onOrderItemsCellParsing(object sender, DataGridViewCellParsingEventArgs e)
+        private void onOrderItemsCellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
-            if(int.TryParse(e.Value.ToString(), out int value))
-            {
-                e.Value = value < 1 ? 1 : value;
-            } else
-            {
-                e.Value = 1;
-            }
-            e.ParsingApplied = true;
-        }
-
-        private void onIngredientsCellParsing(object sender, DataGridViewCellParsingEventArgs e)
-        {
-            if (int.TryParse(e.Value.ToString(), out int value))
-            {
-                e.Value = value < 1 ? 1 : value;
-            }
-            else
-            {
-                e.Value = 1;
-            }
-            e.ParsingApplied = true;
-        }
-
-        private void onCellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
-        {
-            if(e.ColumnIndex == 0)
+            if (e.ColumnIndex == 0)
             {
                 e.Value = e.RowIndex + 1;
             }
         }
 
-        private void onOrderItemsCellValueChanged(object sender, DataGridViewCellEventArgs e)
+        private void onOrderItemsCellClicked(object sender, DataGridViewCellEventArgs e)
         {
-            updateTotal();
+            CalculateTotalPrice();
+            RefreshIngredients();
+            if (GetSelected() == null) return;
+            if (e.ColumnIndex != 4)
+            {
+                return;
+            }
+            orderItems.RemoveAt(e.RowIndex);
+            RefreshOrders();
+            CalculateTotalPrice();
         }
 
-        private void onIngredientsCellValueChanged(object sender, DataGridViewCellEventArgs e)
+        private void onIngredientsCellClicked(object sender, DataGridViewCellEventArgs e)
         {
-            updateTotal();
+            CalculateTotalPrice();
+            if (GetSelected() == null) return;
+            var item = ingredientsTable.SelectedCells[0].OwningRow.DataBoundItem as ItemIngredient;
+            if (item == null) return;
+            if (e.ColumnIndex != 5) return;
+            GetSelected().ItemIngredients.Remove(item);
+            RefreshIngredients();
+            CalculateTotalPrice();
+            orderItemsTable.Refresh();
+        }
+
+        private void onOrderItemsCellValidating(object sender, DataGridViewCellValidatingEventArgs e)
+        {
+            if (e.ColumnIndex != 2) return;
+            var validInt = int.TryParse(e.FormattedValue.ToString(), out int val);
+            if (!validInt)
+            {
+                e.Cancel = true;
+            }
+            else
+            {
+                if (val < 1)
+                {
+                    e.Cancel = true;
+                }
+            }
+        }
+
+        private void onIngredientCellValidating(object sender, DataGridViewCellValidatingEventArgs e)
+        {
+            if (e.ColumnIndex != 2) return;
+            var validInt = int.TryParse(e.FormattedValue.ToString(), out int val);
+            if (!validInt)
+            {
+                e.Cancel = true;
+            }
+            else
+            {
+                if (val < 1)
+                {
+                    e.Cancel = true;
+                }
+            }
+        }
+
+        private void onOrderItemCellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+            orderItemsTable.Refresh();
+            CalculateTotalPrice();
+        }
+
+        private void onIngredientCellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+            ingredientsTable.Refresh();
+            orderItemsTable.Refresh();
+            CalculateTotalPrice();
         }
     }
 }

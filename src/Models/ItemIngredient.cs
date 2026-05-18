@@ -1,30 +1,31 @@
-namespace PC_25.Models
+﻿using System;
+using System.Collections.Generic;
+
+namespace HovSalad2.Models;
+
+public partial class ItemIngredient
 {
-    using System;
-    using System.Collections.Generic;
-    using System.ComponentModel.DataAnnotations;
-    using System.ComponentModel.DataAnnotations.Schema;
-    using System.Data.Entity.Spatial;
+    public int ItemIngredientsId { get; set; }
 
-    public partial class ItemIngredient
+    public int OrderItemsId { get; set; }
+
+    public int IngredientId { get; set; }
+
+    public int Quantity { get; set; }
+
+    public string IngredientName => Ingredient.IngredientName;
+    public string CategoryName => Ingredient.Category.CategoryName;
+
+    public string Price => $"{Ingredient.Price:Rp#,##0;(Rp#,##0);Rp0}";
+
+    public string Subtotal => $"{GetTotalPrice():Rp#,##0;(Rp#,##0);Rp0}";
+
+    public virtual Ingredient Ingredient { get; set; } = null!;
+
+    public virtual OrderItem OrderItems { get; set; } = null!;
+
+    public decimal GetTotalPrice()
     {
-        [Key]
-        public int itemIngredientsID { get; set; }
-
-        public int orderItemsID { get; set; }
-
-        public int ingredientID { get; set; }
-
-        public int quantity { get; set; }
-
-        public string Category => Ingredient.Category.categoryName;
-        public string Name => Ingredient.ingredientName;
-        public decimal Price => Convert.ToInt32(Ingredient.price);
-        public decimal Subtotal => Convert.ToInt32(Ingredient.price * quantity);
-
-        public virtual Ingredient Ingredient { get; set; }
-
-        public virtual OrderItem OrderItem { get; set; }
-
+        return Ingredient.Price * Quantity;
     }
 }

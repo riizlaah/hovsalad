@@ -1,4 +1,5 @@
-﻿using PC_25.Models;
+﻿using HovSalad2.Models;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,43 +10,50 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace PC_25.Forms
+namespace HovSalad2.Forms
 {
     public partial class AddIngredient : Form
     {
-        OrderItem item;
-        HovSalad dbc;
-        public EventHandler ingChanged;
-        public AddIngredient(OrderItem i, HovSalad c)
-        {
-            item = i;
-            InitializeComponent();
-            this.dbc = c;
-            category.DataSource = dbc.Categories.ToList();
-            category.DisplayMember = "categoryName";
-            category.SelectedIndex = 0;
-            ingredientNames.DisplayMember = "ingredientName";
-            onCategoryChanged(null, null);
-        }
+        private readonly HovSaladContext dbc;
+        private readonly OrderItem orderItem;
 
-        private void onSubmit(object sender, EventArgs e)
+        public AddIngredient(HovSaladContext ctx, OrderItem ord)
         {
-            var ingredient = ingredientNames.SelectedItem as Ingredient;
-            if (ingredient == null) return;
-            item.ItemIngredients.Add(new ItemIngredient
-            {
-                Ingredient = ingredient,
-                ingredientID = ingredient.ingredientID,
-                quantity = Convert.ToInt32(quantity.Value)
-            });
-            ingChanged?.Invoke(this, EventArgs.Empty);
-            Close();
+            dbc = ctx;
+            orderItem = ord;
+            InitializeComponent();
+            DialogResult = DialogResult.Cancel;
+            Helper.SetupWindow(this);
+            categories.DisplayMember = "CategoryName";
+            ingredients.DisplayMember = "IngredientName";
+            categories.DataSource = dbc.Categories.ToList();
+            categories.SelectedIndex = 0;
+            //ingredients.DataSource = dbc.Ingredients
         }
 
         private void onCategoryChanged(object sender, EventArgs e)
         {
-            var selected = category.SelectedItem as Category;
-            ingredientNames.DataSource = dbc.Ingredients.Where(ing => ing.categoryID == selected.categoryID).ToList();
+            var selectedCategory = (categories.SelectedItem as Category)?.CategoryId ?? 0;
+            ingredients.DataSource = dbc.Ingredients.Include(i => i.Category).Where(i => i.CategoryId == selectedCategory).ToList();
+        }
+
+        private void onSubmit(object sender, EventArgs e)
+        {
+            if(quantity.Value < 1)
+            {
+                MessageBox.Show("Quantity must be more than zero");
+                return;
+            }
+            var ing = ingredients.SelectedItem as Ingredient;
+            if(ing != null)
+            {
+                orderItem.AddIngredient(ing, Convert.ToInt32(quantity.Value));
+                DialogResult = DialogResult.OK;
+                Close();
+                return;
+            }
+            MessageBox.Show("Ingredient must be selected");
+            return;
         }
     }
 }

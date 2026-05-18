@@ -1,4 +1,4 @@
-﻿namespace PC_25.Forms
+﻿namespace HovSalad2.Forms
 {
     partial class AddIngredient
     {
@@ -29,119 +29,110 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AddIngredient));
-            this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.quantity = new System.Windows.Forms.NumericUpDown();
-            this.category = new System.Windows.Forms.ComboBox();
-            this.ingredientNames = new System.Windows.Forms.ComboBox();
-            this.button1 = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)(this.quantity)).BeginInit();
-            this.SuspendLayout();
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(12, 42);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(49, 13);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Category";
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(12, 83);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(85, 13);
-            this.label2.TabIndex = 1;
-            this.label2.Text = "Ingredient Name";
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(12, 125);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(46, 13);
-            this.label3.TabIndex = 2;
-            this.label3.Text = "Quantity";
-            // 
-            // quantity
-            // 
-            this.quantity.Location = new System.Drawing.Point(107, 125);
-            this.quantity.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.quantity.Name = "quantity";
-            this.quantity.Size = new System.Drawing.Size(158, 20);
-            this.quantity.TabIndex = 3;
-            this.quantity.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            // 
-            // category
-            // 
-            this.category.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.category.FormattingEnabled = true;
-            this.category.Location = new System.Drawing.Point(107, 33);
-            this.category.Name = "category";
-            this.category.Size = new System.Drawing.Size(158, 21);
-            this.category.TabIndex = 4;
-            this.category.SelectedIndexChanged += new System.EventHandler(this.onCategoryChanged);
-            // 
-            // ingredientNames
-            // 
-            this.ingredientNames.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.ingredientNames.FormattingEnabled = true;
-            this.ingredientNames.Location = new System.Drawing.Point(107, 80);
-            this.ingredientNames.Name = "ingredientNames";
-            this.ingredientNames.Size = new System.Drawing.Size(158, 21);
-            this.ingredientNames.TabIndex = 5;
+            button1 = new Button();
+            label1 = new Label();
+            categories = new ComboBox();
+            quantity = new NumericUpDown();
+            ingredients = new ComboBox();
+            label2 = new Label();
+            label3 = new Label();
+            ((System.ComponentModel.ISupportInitialize)quantity).BeginInit();
+            SuspendLayout();
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(107, 178);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(75, 23);
-            this.button1.TabIndex = 6;
-            this.button1.Text = "Submit";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.onSubmit);
+            button1.Location = new Point(142, 235);
+            button1.Name = "button1";
+            button1.Size = new Size(131, 34);
+            button1.TabIndex = 0;
+            button1.Text = "Submit";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += onSubmit;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(34, 67);
+            label1.Name = "label1";
+            label1.Size = new Size(69, 20);
+            label1.TabIndex = 1;
+            label1.Text = "Category";
+            // 
+            // categories
+            // 
+            categories.DropDownStyle = ComboBoxStyle.DropDownList;
+            categories.FormattingEnabled = true;
+            categories.Location = new Point(175, 64);
+            categories.Name = "categories";
+            categories.Size = new Size(206, 28);
+            categories.TabIndex = 2;
+            categories.SelectedIndexChanged += onCategoryChanged;
+            // 
+            // quantity
+            // 
+            quantity.Location = new Point(175, 169);
+            quantity.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            quantity.Name = "quantity";
+            quantity.Size = new Size(206, 27);
+            quantity.TabIndex = 3;
+            quantity.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            // 
+            // ingredients
+            // 
+            ingredients.DropDownStyle = ComboBoxStyle.DropDownList;
+            ingredients.FormattingEnabled = true;
+            ingredients.Location = new Point(175, 112);
+            ingredients.Name = "ingredients";
+            ingredients.Size = new Size(206, 28);
+            ingredients.TabIndex = 5;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(34, 115);
+            label2.Name = "label2";
+            label2.Size = new Size(121, 20);
+            label2.TabIndex = 4;
+            label2.Text = "Ingredient Name";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(34, 171);
+            label3.Name = "label3";
+            label3.Size = new Size(65, 20);
+            label3.TabIndex = 6;
+            label3.Text = "Quantity";
             // 
             // AddIngredient
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(277, 240);
-            this.Controls.Add(this.button1);
-            this.Controls.Add(this.ingredientNames);
-            this.Controls.Add(this.category);
-            this.Controls.Add(this.quantity);
-            this.Controls.Add(this.label3);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.label1);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.Name = "AddIngredient";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "HovSalad - Add Ingredient Form";
-            ((System.ComponentModel.ISupportInitialize)(this.quantity)).EndInit();
-            this.ResumeLayout(false);
-            this.PerformLayout();
-
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(421, 321);
+            Controls.Add(label3);
+            Controls.Add(ingredients);
+            Controls.Add(label2);
+            Controls.Add(quantity);
+            Controls.Add(categories);
+            Controls.Add(label1);
+            Controls.Add(button1);
+            Icon = (Icon)resources.GetObject("$this.Icon");
+            Name = "AddIngredient";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "HovSalad - Add Ingredient Form";
+            ((System.ComponentModel.ISupportInitialize)quantity).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
 
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.NumericUpDown quantity;
-        private System.Windows.Forms.ComboBox category;
-        private System.Windows.Forms.ComboBox ingredientNames;
-        private System.Windows.Forms.Button button1;
+        private Button button1;
+        private Label label1;
+        private ComboBox categories;
+        private NumericUpDown quantity;
+        private ComboBox ingredients;
+        private Label label2;
+        private Label label3;
     }
 }

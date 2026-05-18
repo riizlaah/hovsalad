@@ -1,33 +1,19 @@
-namespace PC_25.Models
+﻿using System;
+using System.Collections.Generic;
+
+namespace HovSalad2.Models;
+
+public partial class Ingredient
 {
-    using System;
-    using System.Collections.Generic;
-    using System.ComponentModel.DataAnnotations;
-    using System.ComponentModel.DataAnnotations.Schema;
-    using System.Data.Entity.Spatial;
+    public int IngredientId { get; set; }
 
-    [Table("Ingredient")]
-    public partial class Ingredient
-    {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public Ingredient()
-        {
-            ItemIngredients = new HashSet<ItemIngredient>();
-        }
+    public int CategoryId { get; set; }
 
-        public int ingredientID { get; set; }
+    public string IngredientName { get; set; } = null!;
 
-        public int categoryID { get; set; }
+    public decimal Price { get; set; }
 
-        [Required]
-        [StringLength(100)]
-        public string ingredientName { get; set; }
+    public virtual Category Category { get; set; } = null!;
 
-        public decimal price { get; set; }
-
-        public virtual Category Category { get; set; }
-
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<ItemIngredient> ItemIngredients { get; set; }
-    }
+    public virtual ICollection<ItemIngredient> ItemIngredients { get; set; } = new List<ItemIngredient>();
 }

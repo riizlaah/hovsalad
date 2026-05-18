@@ -1,4 +1,4 @@
-﻿namespace PC_25.Forms
+﻿namespace HovSalad2.Forms
 {
     partial class Order
     {
@@ -29,191 +29,200 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Order));
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
-            this.custName = new System.Windows.Forms.TextBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.orderItems = new System.Windows.Forms.DataGridView();
-            this.button3 = new System.Windows.Forms.Button();
-            this.total = new System.Windows.Forms.Label();
-            this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.ingredients = new System.Windows.Forms.DataGridView();
-            this.button4 = new System.Windows.Forms.Button();
-            this.panel1.SuspendLayout();
-            this.groupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.orderItems)).BeginInit();
-            this.groupBox2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.ingredients)).BeginInit();
-            this.SuspendLayout();
-            // 
-            // panel1
-            // 
-            this.panel1.Controls.Add(this.button2);
-            this.panel1.Controls.Add(this.button1);
-            this.panel1.Controls.Add(this.custName);
-            this.panel1.Controls.Add(this.label1);
-            this.panel1.Location = new System.Drawing.Point(12, 12);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(708, 75);
-            this.panel1.TabIndex = 0;
-            // 
-            // button2
-            // 
-            this.button2.Location = new System.Drawing.Point(555, 40);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(142, 23);
-            this.button2.TabIndex = 3;
-            this.button2.Text = "Add Protein Bowl";
-            this.button2.UseVisualStyleBackColor = true;
-            this.button2.Click += new System.EventHandler(this.onAddProteinBowl);
-            // 
-            // button1
-            // 
-            this.button1.Location = new System.Drawing.Point(421, 40);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(128, 23);
-            this.button1.TabIndex = 2;
-            this.button1.Text = "Add Salad";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.onAddSalad);
-            // 
-            // custName
-            // 
-            this.custName.Location = new System.Drawing.Point(17, 40);
-            this.custName.Name = "custName";
-            this.custName.Size = new System.Drawing.Size(143, 20);
-            this.custName.TabIndex = 1;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(14, 13);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(82, 13);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Customer Name";
+            groupBox1 = new GroupBox();
+            addSaladBtn = new Button();
+            addProteinBowlBtn = new Button();
+            customerName = new TextBox();
+            groupBox2 = new GroupBox();
+            addIngredientBtn = new Button();
+            totalPriceLb = new Label();
+            orderItemsTable = new DataGridView();
+            groupBox3 = new GroupBox();
+            ingredientsTable = new DataGridView();
+            submitBtn = new Button();
+            orderCodeLb = new Label();
+            groupBox1.SuspendLayout();
+            groupBox2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)orderItemsTable).BeginInit();
+            groupBox3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)ingredientsTable).BeginInit();
+            SuspendLayout();
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.orderItems);
-            this.groupBox1.Controls.Add(this.button3);
-            this.groupBox1.Controls.Add(this.total);
-            this.groupBox1.Location = new System.Drawing.Point(12, 94);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(708, 218);
-            this.groupBox1.TabIndex = 1;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Order Items";
+            groupBox1.Controls.Add(addSaladBtn);
+            groupBox1.Controls.Add(addProteinBowlBtn);
+            groupBox1.Controls.Add(customerName);
+            groupBox1.Location = new Point(12, 12);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(717, 75);
+            groupBox1.TabIndex = 0;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Customer Name";
             // 
-            // orderItems
+            // addSaladBtn
             // 
-            this.orderItems.AllowUserToAddRows = false;
-            this.orderItems.AllowUserToDeleteRows = false;
-            this.orderItems.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.orderItems.Location = new System.Drawing.Point(13, 23);
-            this.orderItems.Name = "orderItems";
-            this.orderItems.Size = new System.Drawing.Size(695, 130);
-            this.orderItems.TabIndex = 4;
-            this.orderItems.DataSourceChanged += new System.EventHandler(this.onOrderItemsDSChanged);
-            this.orderItems.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.onOrderItemCellClicked);
-            this.orderItems.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.onCellFormatting);
-            this.orderItems.CellParsing += new System.Windows.Forms.DataGridViewCellParsingEventHandler(this.onOrderItemsCellParsing);
-            this.orderItems.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.onOrderItemsCellValueChanged);
+            addSaladBtn.Location = new Point(385, 26);
+            addSaladBtn.Name = "addSaladBtn";
+            addSaladBtn.Size = new Size(150, 29);
+            addSaladBtn.TabIndex = 2;
+            addSaladBtn.Text = "Add Salad";
+            addSaladBtn.UseVisualStyleBackColor = true;
+            addSaladBtn.Click += onAddSalad;
             // 
-            // button3
+            // addProteinBowlBtn
             // 
-            this.button3.Location = new System.Drawing.Point(569, 156);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(128, 23);
-            this.button3.TabIndex = 3;
-            this.button3.Text = "Add Ingredients";
-            this.button3.UseVisualStyleBackColor = true;
-            this.button3.Click += new System.EventHandler(this.onAddIngredients);
+            addProteinBowlBtn.Location = new Point(553, 26);
+            addProteinBowlBtn.Name = "addProteinBowlBtn";
+            addProteinBowlBtn.Size = new Size(150, 29);
+            addProteinBowlBtn.TabIndex = 1;
+            addProteinBowlBtn.Text = "Add Protein Bowl";
+            addProteinBowlBtn.UseVisualStyleBackColor = true;
+            addProteinBowlBtn.Click += onAddProteinBowl;
             // 
-            // total
+            // customerName
             // 
-            this.total.AutoSize = true;
-            this.total.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.total.ForeColor = System.Drawing.SystemColors.Highlight;
-            this.total.Location = new System.Drawing.Point(23, 178);
-            this.total.Name = "total";
-            this.total.Size = new System.Drawing.Size(97, 20);
-            this.total.TabIndex = 1;
-            this.total.Text = "Total : Rp0";
+            customerName.Location = new Point(6, 26);
+            customerName.Name = "customerName";
+            customerName.Size = new Size(260, 27);
+            customerName.TabIndex = 0;
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.ingredients);
-            this.groupBox2.Location = new System.Drawing.Point(12, 318);
-            this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(708, 161);
-            this.groupBox2.TabIndex = 2;
-            this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Ingredients";
+            groupBox2.Controls.Add(addIngredientBtn);
+            groupBox2.Controls.Add(totalPriceLb);
+            groupBox2.Controls.Add(orderItemsTable);
+            groupBox2.Location = new Point(12, 110);
+            groupBox2.Name = "groupBox2";
+            groupBox2.Size = new Size(717, 227);
+            groupBox2.TabIndex = 1;
+            groupBox2.TabStop = false;
+            groupBox2.Text = "Order Items";
             // 
-            // ingredients
+            // addIngredientBtn
             // 
-            this.ingredients.AllowUserToAddRows = false;
-            this.ingredients.AllowUserToDeleteRows = false;
-            this.ingredients.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.ingredients.Location = new System.Drawing.Point(7, 15);
-            this.ingredients.Name = "ingredients";
-            this.ingredients.Size = new System.Drawing.Size(695, 130);
-            this.ingredients.TabIndex = 5;
-            this.ingredients.DataSourceChanged += new System.EventHandler(this.onIngredientsDSChanged);
-            this.ingredients.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.onIngredientClicked);
-            this.ingredients.CellParsing += new System.Windows.Forms.DataGridViewCellParsingEventHandler(this.onIngredientsCellParsing);
-            this.ingredients.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.onIngredientsCellValueChanged);
+            addIngredientBtn.Location = new Point(553, 186);
+            addIngredientBtn.Name = "addIngredientBtn";
+            addIngredientBtn.Size = new Size(150, 29);
+            addIngredientBtn.TabIndex = 2;
+            addIngredientBtn.Text = "Add Ingredients";
+            addIngredientBtn.UseVisualStyleBackColor = true;
+            addIngredientBtn.Click += onAddIngredients;
             // 
-            // button4
+            // totalPriceLb
             // 
-            this.button4.Location = new System.Drawing.Point(592, 485);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(128, 23);
-            this.button4.TabIndex = 4;
-            this.button4.Text = "Submit";
-            this.button4.UseVisualStyleBackColor = true;
-            this.button4.Click += new System.EventHandler(this.onSubmit);
+            totalPriceLb.AutoSize = true;
+            totalPriceLb.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            totalPriceLb.ForeColor = SystemColors.HotTrack;
+            totalPriceLb.Location = new Point(13, 186);
+            totalPriceLb.Name = "totalPriceLb";
+            totalPriceLb.Size = new Size(97, 25);
+            totalPriceLb.TabIndex = 1;
+            totalPriceLb.Text = "Total: Rp0";
+            // 
+            // orderItemsTable
+            // 
+            orderItemsTable.AllowUserToAddRows = false;
+            orderItemsTable.AllowUserToDeleteRows = false;
+            orderItemsTable.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            orderItemsTable.Location = new Point(13, 29);
+            orderItemsTable.Name = "orderItemsTable";
+            orderItemsTable.RowHeadersVisible = false;
+            orderItemsTable.RowHeadersWidth = 51;
+            orderItemsTable.SelectionMode = DataGridViewSelectionMode.CellSelect;
+            orderItemsTable.Size = new Size(690, 139);
+            orderItemsTable.TabIndex = 0;
+            orderItemsTable.DataSourceChanged += onOrderItemsDSChanged;
+            orderItemsTable.CellClick += onOrderItemsCellClicked;
+            orderItemsTable.CellFormatting += onOrderItemsCellFormatting;
+            orderItemsTable.CellValidating += onOrderItemsCellValidating;
+            orderItemsTable.CellValueChanged += onOrderItemCellValueChanged;
+            // 
+            // groupBox3
+            // 
+            groupBox3.Controls.Add(ingredientsTable);
+            groupBox3.Location = new Point(12, 343);
+            groupBox3.Name = "groupBox3";
+            groupBox3.Size = new Size(718, 185);
+            groupBox3.TabIndex = 2;
+            groupBox3.TabStop = false;
+            groupBox3.Text = "Ingredients";
+            // 
+            // ingredientsTable
+            // 
+            ingredientsTable.AllowUserToAddRows = false;
+            ingredientsTable.AllowUserToDeleteRows = false;
+            ingredientsTable.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            ingredientsTable.Location = new Point(14, 29);
+            ingredientsTable.Name = "ingredientsTable";
+            ingredientsTable.RowHeadersVisible = false;
+            ingredientsTable.RowHeadersWidth = 51;
+            ingredientsTable.SelectionMode = DataGridViewSelectionMode.CellSelect;
+            ingredientsTable.Size = new Size(690, 139);
+            ingredientsTable.TabIndex = 1;
+            ingredientsTable.DataSourceChanged += onIngredientsDSChanged;
+            ingredientsTable.CellClick += onIngredientsCellClicked;
+            ingredientsTable.CellValidating += onIngredientCellValidating;
+            ingredientsTable.CellValueChanged += onIngredientCellValueChanged;
+            // 
+            // submitBtn
+            // 
+            submitBtn.Location = new Point(575, 545);
+            submitBtn.Name = "submitBtn";
+            submitBtn.Size = new Size(154, 38);
+            submitBtn.TabIndex = 3;
+            submitBtn.Text = "Submit";
+            submitBtn.UseVisualStyleBackColor = true;
+            submitBtn.Click += onSubmit;
+            // 
+            // orderCodeLb
+            // 
+            orderCodeLb.AutoSize = true;
+            orderCodeLb.Font = new Font("Consolas", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            orderCodeLb.Location = new Point(18, 550);
+            orderCodeLb.Name = "orderCodeLb";
+            orderCodeLb.Size = new Size(130, 22);
+            orderCodeLb.TabIndex = 4;
+            orderCodeLb.Text = "Order Code: ";
             // 
             // Order
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(728, 542);
-            this.Controls.Add(this.button4);
-            this.Controls.Add(this.groupBox2);
-            this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.panel1);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.Name = "Order";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "HovSalad - Order";
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
-            this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.orderItems)).EndInit();
-            this.groupBox2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.ingredients)).EndInit();
-            this.ResumeLayout(false);
-
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(745, 595);
+            Controls.Add(orderCodeLb);
+            Controls.Add(submitBtn);
+            Controls.Add(groupBox3);
+            Controls.Add(groupBox2);
+            Controls.Add(groupBox1);
+            Icon = (Icon)resources.GetObject("$this.Icon");
+            Name = "Order";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "HovSalad - Order Form";
+            groupBox1.ResumeLayout(false);
+            groupBox1.PerformLayout();
+            groupBox2.ResumeLayout(false);
+            groupBox2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)orderItemsTable).EndInit();
+            groupBox3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)ingredientsTable).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
 
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.TextBox custName;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.DataGridView orderItems;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Label total;
-        private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.DataGridView ingredients;
-        private System.Windows.Forms.Button button4;
+        private GroupBox groupBox1;
+        private Button addSaladBtn;
+        private Button addProteinBowlBtn;
+        private TextBox customerName;
+        private GroupBox groupBox2;
+        private DataGridView orderItemsTable;
+        private GroupBox groupBox3;
+        private Button submitBtn;
+        private Button addIngredientBtn;
+        private Label totalPriceLb;
+        private DataGridView ingredientsTable;
+        private Label orderCodeLb;
     }
 }

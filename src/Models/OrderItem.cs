@@ -1,36 +1,42 @@
-namespace PC_25.Models
+﻿using System;
+using System.Collections.Generic;
+
+namespace HovSalad2.Models;
+
+public partial class OrderItem
 {
-    using System;
-    using System.Collections.Generic;
-    using System.ComponentModel.DataAnnotations;
-    using System.ComponentModel.DataAnnotations.Schema;
-    using System.Data.Entity.Spatial;
-    using System.Linq;
+    public int OrderItemsId { get; set; }
 
-    public partial class OrderItem
+    public int CustomerOrderId { get; set; }
+
+    public string ItemType { get; set; } = null!;
+
+    public int Quantity { get; set; }
+
+    public string PriceStr => $"{GetTotalPrice():Rp#,##0;(Rp#,##0);Rp0}";
+    public decimal GetTotalPrice()
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public OrderItem()
+        return ItemIngredients.Sum(ii => ii.GetTotalPrice()) * Quantity;
+    }
+
+    public virtual CustomerOrder CustomerOrder { get; set; } = null!;
+
+    public virtual ICollection<ItemIngredient> ItemIngredients { get; set; } = new List<ItemIngredient>();
+
+    public void AddIngredient(Ingredient ingredient, int quantity)
+    {
+        var item = ItemIngredients.FirstOrDefault(ii => ii.IngredientId == ingredient.IngredientId);
+        if(item != null)
         {
-            ItemIngredients = new HashSet<ItemIngredient>();
+            item.Quantity += quantity;
+        } else
+        {
+            ItemIngredients.Add(new ItemIngredient
+            {
+                IngredientId = ingredient.IngredientId,
+                Ingredient = ingredient,
+                Quantity = quantity
+            });
         }
-
-        [Key]
-        public int orderItemsID { get; set; }
-
-        public int customerOrderID { get; set; }
-
-        [Required]
-        [StringLength(50)]
-        public string itemType { get; set; }
-
-        public int quantity { get; set; }
-
-        public int Price => Convert.ToInt32(ItemIngredients.Sum(ii => ii.Ingredient.price * ii.quantity));
-
-        public virtual CustomerOrder CustomerOrder { get; set; }
-
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<ItemIngredient> ItemIngredients { get; set; }
     }
 }
