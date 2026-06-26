@@ -1,36 +1,29 @@
-namespace PC_25.Models
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace HovSalad.Models
 {
-    using System;
-    using System.Collections.Generic;
-    using System.ComponentModel.DataAnnotations;
-    using System.ComponentModel.DataAnnotations.Schema;
-    using System.Data.Entity.Spatial;
-    using System.Linq;
-
-    public partial class OrderItem
+    public class OrderItem
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public OrderItem()
-        {
-            ItemIngredients = new HashSet<ItemIngredient>();
-        }
+        [Column("orderItemsID")]
+        public int Id { get; set; }
 
-        [Key]
-        public int orderItemsID { get; set; }
+        [Column("customerOrderID")]
+        public int CustomerOrderId { get; set; }
 
-        public int customerOrderID { get; set; }
+        [Column("itemType")]
+        public string ItemType { get; set; } = "";
 
-        [Required]
-        [StringLength(50)]
-        public string itemType { get; set; }
+        [Column("quantity")]
+        public int Quantity { get; set; } = 1;
 
-        public int quantity { get; set; }
+        public decimal TotalPrice => ItemIngredients.Sum(ii => ii.TotalPrice) * Quantity;
 
-        public int Price => Convert.ToInt32(ItemIngredients.Sum(ii => ii.Ingredient.price * ii.quantity));
-
-        public virtual CustomerOrder CustomerOrder { get; set; }
-
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<ItemIngredient> ItemIngredients { get; set; }
+        public virtual ICollection<ItemIngredient> ItemIngredients { get; set; } = new List<ItemIngredient>();
+        public virtual CustomerOrder CustomerOrder { get; set; } = null!;
     }
 }

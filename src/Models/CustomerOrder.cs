@@ -1,35 +1,29 @@
-namespace PC_25.Models
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace HovSalad.Models
 {
-    using System;
-    using System.Collections.Generic;
-    using System.ComponentModel.DataAnnotations;
-    using System.ComponentModel.DataAnnotations.Schema;
-    using System.Data.Entity.Spatial;
-
-    [Table("CustomerOrder")]
-    public partial class CustomerOrder
+    public class CustomerOrder
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public CustomerOrder()
-        {
-            OrderItems = new HashSet<OrderItem>();
-        }
+        [Column("customerOrderID")]
+        public int Id { get; set; }
 
-        public int customerOrderID { get; set; }
+        [Column("customerOrderCode")]
+        public string Code { get; set; } = "";
 
-        [Required]
-        [StringLength(30)]
-        public string customerOrderCode { get; set; }
+        [Column("customerName")]
+        public string CustomerName { get; set; } = "";
 
-        [Required]
-        [StringLength(100)]
-        public string customerName { get; set; }
+        [Column("totalPrice")]
+        public decimal TotalPrice { get; set; }
 
-        public decimal totalPrice { get; set; }
+        [Column("orderDate")]
+        public DateTime OrderDate { get; set; }
 
-        public DateTime? orderDate { get; set; }
-
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<OrderItem> OrderItems { get; set; }
+        public virtual ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
     }
 }
